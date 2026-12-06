@@ -27,11 +27,16 @@ a{color:var(--navy2)}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:0 0 16px}
 .hero h1 span{color:#ffd796}
 .lede{color:#c9d2e6;font-size:1.1rem;margin:0 auto 28px;max-width:560px}
-.year-form{display:flex;gap:10px;max-width:460px;margin:0 auto;background:rgba(255,255,255,.08);padding:8px;border-radius:999px;border:1px solid rgba(255,255,255,.15)}
-.year-form input{flex:1;min-width:0;border:0;border-radius:999px;padding:14px 20px;font-size:1.15rem;font-weight:600;background:#fff;color:var(--ink);outline:none}
-.year-form input:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+.year-form{display:flex;gap:10px;max-width:620px;margin:0 auto;background:rgba(255,255,255,.08);padding:10px;border-radius:20px;border:1px solid rgba(255,255,255,.15);align-items:flex-end}
+.date-fields{flex:1;display:grid;grid-template-columns:1fr 1.3fr .8fr;gap:8px;min-width:0}
+.field{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-width:0;gap:4px}
+.field-label{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c9d2e6;padding-left:6px}
+.field-label .opt{text-transform:none;letter-spacing:0;font-weight:500;opacity:.75;margin-left:4px}
+.year-form input,.year-form select{width:100%;min-width:0;border:0;border-radius:12px;padding:12px 14px;font-size:1.05rem;font-weight:600;background:#fff;color:var(--ink);outline:none;font-family:inherit;appearance:none;-webkit-appearance:none}
+.year-form select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231d2433' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:28px;cursor:pointer}
+.year-form input:focus-visible,.year-form select:focus-visible{box-shadow:0 0 0 3px var(--accent)}
 .year-form input::-webkit-inner-spin-button{opacity:.4}
-.year-form button,.btn{border:0;border-radius:999px;padding:14px 22px;font-size:1rem;font-weight:700;background:var(--accent);color:#2a1a00;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}
+.year-form button,.btn{border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:700;background:var(--accent);color:#2a1a00;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s;align-self:stretch}
 .year-form button:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .form-error{min-height:1.5em;color:#ffb4a8;font-weight:600;margin:12px 0 0}
 .examples{color:#9fb0d0;font-size:.92rem;margin:4px 0 0}
@@ -92,8 +97,10 @@ body.has-results .hero h1{font-size:clamp(1.5rem,3.4vw,2.1rem)}
 
 @media (max-width:640px){
   .hero{padding:52px 16px 48px}
-  .year-form{flex-direction:column;border-radius:20px}
-  .year-form button{width:100%}
+  .year-form{flex-direction:column;border-radius:20px;align-items:stretch}
+  .date-fields{grid-template-columns:1fr 1fr; }
+  .field:first-child{grid-column:1 / -1}
+  .year-form button{width:100%;padding:14px 22px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .summary{padding:20px 18px}
   .timeline{padding-left:22px}
@@ -158,14 +165,42 @@ details.stat-group > summary:focus-visible{outline:2px solid var(--navy);outline
   <div class="hero-inner">
     <p class="eyebrow">Your Lifetime in History</p>
     <h1>What has the world been through <span>since you arrived?</span></h1>
-    <p class="lede">Enter your birth year to see a year-by-year timeline of the events that shaped your lifetime.</p>
+    <p class="lede">Enter your birth year to see a year-by-year timeline of the events that shaped your lifetime. Add a month and day, if you like, and we&rsquo;ll tell you the weekday you were born on.</p>
     <form id="year-form" class="year-form" novalidate>
-      <label for="birth-year" class="sr-only">Birth year</label>
-      <input id="birth-year" name="year" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="e.g. 1975" autocomplete="bday-year" required>
+      <div class="date-fields">
+        <label class="field">
+          <span class="field-label">Year</span>
+          <input id="birth-year" name="year" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="e.g. 1975" autocomplete="bday-year" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Month <span class="opt">optional</span></span>
+          <select id="birth-month" name="month" autocomplete="bday-month">
+            <option value="">Month</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </label>
+        <label class="field field-day">
+          <span class="field-label">Day <span class="opt">optional</span></span>
+          <select id="birth-day" name="day" autocomplete="bday-day">
+            <option value="">Day</option>
+          </select>
+        </label>
+      </div>
       <button type="submit">Show my timeline</button>
     </form>
     <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
-    <p class="examples">Try: <a href="?year=1946">1946</a> · <a href="?year=1965">1965</a> · <a href="?year=1981">1981</a> · <a href="?year=1997">1997</a></p>
+    <p class="examples">Try: <a href="?year=1946">1946</a> · <a href="?year=1965">1965</a> · <a href="?year=1981">1981</a> · <a href="?year=1997">1997</a> · <a href="?year=1975&amp;date=1975-03-13" data-date="1975-03-13">March 13, 1975</a></p>
   </div>
 </header>
 
@@ -1065,7 +1100,68 @@ window.LIFETIME_STATS = {"cpi":{"1913":9.9,"1914":10.0,"1915":10.1,"1916":10.9,"
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $("year-form"), input = $("birth-year"), err = $("form-error");
+  var monthSel = $("birth-month"), daySel = $("birth-day");
   var results = $("results"), timeline = $("timeline");
+  var currentDate = null; // {y,m,d} when a full birthdate was given
+  var WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function isLeap(y) { return y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0); }
+  function daysInMonth(y, m) { return [0,31,isLeap(y)?29:28,31,30,31,30,31,31,30,31,30,31][m]; }
+  // Sakamoto's algorithm, 0 = Sunday. Pure calendar math — not Date('YYYY-MM-DD').
+  function weekdayIndex(y, m, d) {
+    var t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
+    var yy = m < 3 ? y - 1 : y;
+    return (yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) + t[m - 1] + d) % 7;
+  }
+  function todayYMD() {
+    var n = new Date();
+    return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() };
+  }
+  function cmpDate(a, b) {
+    return a.y !== b.y ? a.y - b.y : a.m !== b.m ? a.m - b.m : a.d - b.d;
+  }
+  function formatMDY(y, m, d) { return MONTHS[m - 1] + " " + d + ", " + y; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isoDate(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
+  function parseISODate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+    if (!m) return { error: "Please use a date like 1975-03-13." };
+    return makeDate(+m[1], +m[2], +m[3]);
+  }
+  function makeDate(y, m, d) {
+    if (y < MIN) return { error: "Our timeline starts in " + MIN + ". Please enter " + MIN + " or later." };
+    if (y > MAX) return { error: "Please enter a year no later than " + MAX + "." };
+    if (m < 1 || m > 12 || d < 1 || d > 31) return { error: "Please enter a valid month and day." };
+    var dim = daysInMonth(y, m);
+    if (d > dim) {
+      if (m === 2 && d === 29) return { error: y + " wasn't a leap year, so February 29 isn't a valid date." };
+      return { error: MONTHS[m - 1] + " " + y + " has only " + dim + " days." };
+    }
+    var dt = { y: y, m: m, d: d };
+    if (cmpDate(dt, todayYMD()) > 0) return { error: "That date is in the future." };
+    return { date: dt, year: y };
+  }
+  function exactAge(dt) {
+    var t = todayYMD(), age = t.y - dt.y;
+    if (t.m < dt.m || (t.m === dt.m && t.d < dt.d)) age--;
+    return age;
+  }
+  function birthdayThisYear(dt) {
+    var t = todayYMD(), y = t.y, m = dt.m, d = dt.d, note = null;
+    if (m === 2 && d === 29 && !isLeap(y)) { d = 28; note = "not a leap year, so we use February 28"; }
+    return { y: y, m: m, d: d, note: note, weekday: WEEKDAYS[weekdayIndex(y, m, d)] };
+  }
+  function fillDayOptions(year, month, keepDay) {
+    var max = month ? daysInMonth(year || 2024, month) : 31; // 2024 leap so Feb shows 29 until year is known
+    var cur = keepDay != null ? keepDay : daySel.value;
+    daySel.innerHTML = "";
+    daySel.appendChild(el("option", null, "Day")).value = "";
+    for (var i = 1; i <= max; i++) {
+      var o = el("option", null, String(i)); o.value = String(i); daySel.appendChild(o);
+    }
+    if (cur && +cur <= max) daySel.value = cur; else daySel.value = "";
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -1133,12 +1229,28 @@ window.LIFETIME_STATS = {"cpi":{"1913":9.9,"1914":10.0,"1915":10.1,"1916":10.9,"
 
     // Summary
     var age = MAX - birth;
-    $("summary-title").textContent = years === 1
-      ? "Welcome to the world! Here's your first year."
-      : "You've lived through " + years + " years of history";
-    $("summary-sub").textContent = "Born in " + birth + " · " +
-      (age === 0 ? "born this year" : "turning " + age + " in " + MAX) +
-      " · a timeline from " + birth + " to " + MAX + ".";
+    var born = currentDate;
+    if (born) {
+      var wd = WEEKDAYS[weekdayIndex(born.y, born.m, born.d)];
+      $("summary-title").textContent = "You were born on a " + wd + ", " + formatMDY(born.y, born.m, born.d) + ".";
+      var yearsOld = exactAge(born);
+      var nextBd = birthdayThisYear(born);
+      var ageBit = yearsOld === 0 ? "You're not yet a year old"
+        : yearsOld === 1 ? "You're 1 year old today"
+        : "You're " + yearsOld + " years old today";
+      var bdBit = "this year's birthday falls on a " + nextBd.weekday
+        + (nextBd.note ? " (" + nextBd.note + ")" : "");
+      $("summary-sub").textContent = ageBit + " · " + bdBit + " · a timeline from " + birth + " to " + MAX + ".";
+      document.title = "Your Lifetime in History · Born " + wd + ", " + formatMDY(born.y, born.m, born.d);
+    } else {
+      $("summary-title").textContent = years === 1
+        ? "Welcome to the world! Here's your first year."
+        : "You've lived through " + years + " years of history";
+      $("summary-sub").textContent = "Born in " + birth + " · " +
+        (age === 0 ? "born this year" : "turning " + age + " in " + MAX) +
+        " · a timeline from " + birth + " to " + MAX + ".";
+      document.title = "Your Lifetime in History · Born " + birth;
+    }
     var stats = $("stats"); stats.innerHTML = "";
     [[years, years === 1 ? "year" : "years"], [Object.keys(decades).length, "decades"], [total, "events"],
      [countPresidents(birth), "U.S. presidents"]].forEach(function (s) {
@@ -1156,7 +1268,6 @@ window.LIFETIME_STATS = {"cpi":{"1913":9.9,"1914":10.0,"1915":10.1,"1916":10.9,"
     renderSources(); syncToggleLabels();
     results.hidden = false;
     document.body.classList.add("has-results");
-    document.title = "Your Lifetime in History · Born " + birth;
     observeDecades();
   }
 
@@ -1431,43 +1542,79 @@ window.LIFETIME_STATS = {"cpi":{"1913":9.9,"1914":10.0,"1915":10.1,"1916":10.9,"
     Array.prototype.forEach.call(document.querySelectorAll(".decade-marker"), function (m) { io.observe(m); });
   }
 
-  function setUrl(year, push) {
+  function setUrl(year, date, push) {
     try {
       var url = new URL(window.location.href);
+      url.searchParams.delete("born");
       if (year) url.searchParams.set("year", year); else url.searchParams.delete("year");
+      if (date) url.searchParams.set("date", isoDate(date.y, date.m, date.d));
+      else url.searchParams.delete("date");
       if (push) url.hash = "";
-      history[push ? "pushState" : "replaceState"]({ year: year }, "", url.toString());
+      history[push ? "pushState" : "replaceState"]({ year: year, date: date ? isoDate(date.y, date.m, date.d) : null }, "", url.toString());
     } catch (e) { /* some file:// contexts disallow history changes */ }
   }
 
-  function show(year, push) {
-    input.value = year; err.textContent = "";
+  function fillForm(year, date) {
+    input.value = year || "";
+    monthSel.value = date ? String(date.m) : "";
+    fillDayOptions(year, date ? date.m : (monthSel.value ? +monthSel.value : 0), date ? date.d : "");
+    if (date) daySel.value = String(date.d);
+  }
+
+  function show(year, date, push) {
+    currentDate = date || null;
+    fillForm(year, currentDate);
+    err.textContent = "";
     render(year);
-    setUrl(year, push);
+    setUrl(year, currentDate, push);
+  }
+
+  function readForm() {
+    var v = validate(input.value);
+    if (v.error) return v;
+    var ms = monthSel.value, ds = daySel.value;
+    if (!ms && !ds) return { year: v.year, date: null };
+    if (!ms || !ds) return { error: "Choose both a month and a day, or leave both blank to use just the year." };
+    return makeDate(v.year, +ms, +ds);
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var v = validate(input.value);
-    if (v.error) { err.textContent = v.error; input.focus(); return; }
-    show(v.year, true);
+    var v = readForm();
+    if (v.error) { err.textContent = v.error; (v.year ? monthSel : input).focus(); return; }
+    show(v.year, v.date || null, true);
     setTimeout(function () { results.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
   });
   input.addEventListener("input", function () { err.textContent = ""; });
+  monthSel.addEventListener("change", function () {
+    err.textContent = "";
+    var yv = validate(input.value);
+    fillDayOptions(yv.year, monthSel.value ? +monthSel.value : 0, daySel.value);
+  });
+  daySel.addEventListener("change", function () { err.textContent = ""; });
   // Suggestion links: handle in-page so they work everywhere (incl. file://) without a reload
   Array.prototype.forEach.call(document.querySelectorAll(".examples a"), function (a) {
     a.addEventListener("click", function (e) {
-      var v = validate(a.textContent);
-      if (v.error) return;
       e.preventDefault();
-      show(v.year, true);
+      var iso = a.getAttribute("data-date");
+      if (iso) {
+        var parsed = parseISODate(iso);
+        if (parsed.error) { err.textContent = parsed.error; return; }
+        show(parsed.year, parsed.date, true);
+      } else {
+        var v = validate(a.textContent);
+        if (v.error) return;
+        show(v.year, null, true);
+      }
       setTimeout(function () { results.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
     });
   });
 
   $("reset-btn").addEventListener("click", function () {
     results.hidden = true; document.body.classList.remove("has-results");
-    input.value = ""; setUrl(null, true); document.title = "Your Lifetime in History";
+    currentDate = null;
+    fillForm("", null);
+    setUrl(null, null, true); document.title = "Your Lifetime in History";
     window.scrollTo(0, 0); input.focus();
   });
 
@@ -1493,16 +1640,27 @@ window.LIFETIME_STATS = {"cpi":{"1913":9.9,"1914":10.0,"1915":10.1,"1916":10.9,"
   window.addEventListener("popstate", function () { boot(false); });
 
   function boot() {
-    var q = new URLSearchParams(window.location.search).get("year");
-    if (q) {
-      var v = validate(q);
+    var params = new URLSearchParams(window.location.search);
+    var iso = params.get("born") || params.get("date");
+    var qYear = params.get("year");
+    if (iso) {
+      var parsed = parseISODate(iso);
+      if (parsed.error) { err.textContent = parsed.error; return; }
+      if (qYear && validate(qYear).year && validate(qYear).year !== parsed.year) {
+        err.textContent = "The year and the date don't match."; return;
+      }
+      show(parsed.year, parsed.date, false);
+      if (window.location.hash) { var t = document.querySelector(window.location.hash); if (t) t.scrollIntoView(); }
+    } else if (qYear) {
+      var v = validate(qYear);
       if (v.error) { err.textContent = v.error; return; }
-      show(v.year, false);
+      show(v.year, null, false);
       if (window.location.hash) { var t = document.querySelector(window.location.hash); if (t) t.scrollIntoView(); }
     } else {
       results.hidden = true; document.body.classList.remove("has-results");
     }
   }
+  fillDayOptions(null, 0, "");
   if (DATA && window.LIFETIME_EVENTS_META) {
     $("last-year").textContent = MAX;
   }

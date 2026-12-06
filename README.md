@@ -22,12 +22,12 @@ There is only one file you need. `lifetime-history.html` works on its own when y
 
 ## Features
 
-- Birth-year input that only accepts four-digit years from 1900 to 2026
+- Birth-year input that only accepts four-digit years from 1900 to 2026. Month and day are optional; if you add them, the summary shows the weekday you were born on, your age today, and the weekday of this year's birthday.
 - Summary of years lived, decades, number of events, and U.S. presidents in office during your lifetime
 - One card per year with your age that year. Your birth year is highlighted.
 - Sticky jump-to-decade bar that highlights the decade you're scrolled to
 - Category filters: Politics, Conflict, Society, Science, Technology, Space, Economy, Culture, Sports, Disaster
-- Shareable links: `index.html?year=1975`. You can also jump to a year with `?year=1975#y1990` or a decade with `#decade-1990`.
+- Shareable links: `index.html?year=1975`, or with a full date `?year=1975&date=1975-03-13` (also accepts `?born=1975-03-13`). You can also jump to a year with `?year=1975#y1990` or a decade with `#decade-1990`.
 - Copy-link button (uses the native share sheet on phones)
 
 ## Deploying
